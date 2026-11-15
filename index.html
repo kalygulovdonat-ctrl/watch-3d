@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Механика — часы ручной сборки</title>
+<meta name="description" content="Механические часы ручной сборки. Переверните их, разберите по слоям и соберите свою версию — прямо на странице.">
+<meta name="theme-color" content="#0c0d0f">
+<meta property="og:title" content="Механика — часы ручной сборки">
+<meta property="og:description" content="Переверните, разберите по слоям и соберите свою версию.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#config">Перейти к конфигуратору</a>
+<canvas id="scene" aria-label="Трёхмерная модель часов. Потяните, чтобы повернуть."></canvas>
+
+<header class="top">
+  <a class="logo" href="#hero">Механика</a>
+  <nav class="top__nav" aria-label="Основная навигация">
+    <a href="#movement">Механизм</a>
+    <a href="#layers">Слои</a>
+    <a href="#config">Собрать</a>
+  </nav>
+  <p class="clock" aria-hidden="true"><span id="clock">00:00:00</span></p>
+</header>
+
+<main>
+  <section class="sec" id="hero" data-pose="hero">
+    <div class="copy">
+      <p class="cap">Модель М-1 · серия из 200 штук</p>
+      <h1>Время, которое собирают <em>руками</em></h1>
+      <p class="lead">Сто сорок две детали, один мастер, три недели работы. Стрелки на&nbsp;модели идут по&nbsp;вашему времени — сверьте с&nbsp;часами в&nbsp;углу.</p>
+      <div class="actions">
+        <a class="btn" href="#config">Собрать свои</a>
+        <a class="link" href="#movement">Заглянуть внутрь ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--right" id="movement" data-pose="back">
+    <div class="copy">
+      <p class="cap">01 · Механизм</p>
+      <h2>Переверните — там самое <em>интересное</em></h2>
+      <p class="lead">Задняя крышка прозрачная: видно, как колёса передают усилие, а&nbsp;баланс отбивает восемь полуколебаний в&nbsp;секунду.</p>
+      <ul class="specs">
+        <li><b>28 800</b><span>полуколебаний в&nbsp;час</span></li>
+        <li><b>72 ч</b><span>запас хода</span></li>
+        <li><b>25</b><span>рубиновых камней</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="layers" data-pose="explode">
+    <div class="copy">
+      <p class="cap">02 · Слои</p>
+      <h2>Восемь слоёв между вами и&nbsp;<em>секундой</em></h2>
+      <ol class="layers">
+        <li>Сапфировое стекло</li><li>Стрелки</li><li>Циферблат</li><li>Корпус</li>
+        <li>Платина механизма</li><li>Колёсная передача</li><li>Баланс</li><li>Задняя крышка</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--right" id="config" data-pose="config">
+    <div class="panel">
+      <p class="cap">03 · Конфигуратор</p>
+      <h2>Соберите <em>свои</em></h2>
+      <fieldset class="opt"><legend>Корпус — <span id="oCase"></span></legend><div class="sw" id="swCase"></div></fieldset>
+      <fieldset class="opt"><legend>Циферблат — <span id="oDial"></span></legend><div class="sw" id="swDial"></div></fieldset>
+      <fieldset class="opt"><legend>Ремешок — <span id="oStrap"></span></legend><div class="sw" id="swStrap"></div></fieldset>
+      <div class="total"><span class="cap">Стоимость</span><b id="price"></b></div>
+      <button class="btn btn--wide" id="order" type="button">Оставить заявку</button>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2027 Механика</span><span>Гарантия 5 лет · Сборка 3 недели</span><a href="mailto:hello@example.com">hello@example.com</a>
+  </footer>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
